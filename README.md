@@ -5,25 +5,90 @@ Delegates is a methoud pointer whithout any emplementation when the following co
 for example : 
 instead of create for methoud of main calculator function like add , subtract , multiply and divide 
 we will declate a delegate methoud 
-public Delegate calculate int (int x , int y  ) ; (whith out any emplementation )
+public Delegate calculate int (int x , int y  ) ; //(whith out any emplementation )
 
-public int add (int x , int y) 
+listed blew example for reference : 
+
+namespace ConsoleApp45
 {
-    return x + y 
+    internal class Program
+    {
+        private const string Value = "this through method pointer and parameter";
+
+        static void Main(string[] args)
+        {
+            // different ways to call delegate
+            // 1 - as a parameter without ()
+            Console.WriteLine(Value);
+            calculte(3, 4, add);
+            calculte(3, 4, subtract);
+            calculte(3, 4, multiply);
+            calculte(3, 4, divide);
+
+            // 2- lambada expression ()=> 
+            Console.WriteLine("this through lambda expression");
+            calculte(3, 4, (x ,y)=> Console.WriteLine($"{x * y / 2 + 4}"));
+            // 3- reference call 
+            calculateDelegate Add = add;
+
+            // multicasting 
+            Add += subtract;
+            Add += multiply;
+            Add += divide;
+            Console.WriteLine("this form multicasting ");
+            Add(3 ,4);
+
+        }
+
+        public delegate void calculateDelegate(int x, int y);
+
+        static public void calculte(int x ,int y , calculateDelegate dlg)
+        {
+            dlg(x, y);
+        }
+
+
+        static public void add(int x, int y)
+        {
+            Console.WriteLine( x + y);
+        }
+        static public void subtract(int x, int y)
+        {
+            Console.WriteLine( x - y);
+        }
+        static public void multiply(int x, int y)
+        {
+            Console.WriteLine( x * y);
+        }
+        static public void divide(int x, int y)
+        {
+            Console.WriteLine( x / y);
+        }
+
+
+
+    }
 }
 
 
-public int mulitiply (int x , int y) 
-{
-    return x  * y 
-}
+the expected results is as follows : 
 
-public int subtract (int x , int y) 
-{
-    return x  - y 
 
-    
-}public int divide (int x , int y) 
-{
-    return x / y 
-}
+this through methoud pointer
+7
+-1
+12
+0
+this through lambda expression
+10
+this form multicasting
+7
+1
+12
+1
+
+
+
+
+
+
